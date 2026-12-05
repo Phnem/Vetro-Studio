@@ -711,6 +711,22 @@ dialog.modal::backdrop { background: rgba(12, 4, 3, .6); -webkit-backdrop-filter
 .mc-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 22px; }
 .mc-end .fineprint { max-width: 70ch; margin: 0; }
 
+/* ---- legal pages: /terms, /refund, /privacy ---- */
+.legal { padding-top: clamp(110px, 12vw, 150px); }
+.legal-wrap { max-width: 800px; }
+.legal h1 { margin: 8px 0 6px; font: 900 clamp(32px, 6vw, 54px)/1.05 var(--font-display); letter-spacing: -.03em; text-transform: none; }
+.legal-date { margin-bottom: 26px; color: rgba(21, 13, 11, .6); font: 600 13px var(--font-mono); }
+.legal h2 { margin: 30px 0 8px; font: 800 clamp(18px, 2.4vw, 22px)/1.25 var(--font-display); letter-spacing: -.02em; }
+.legal p, .legal li { font-size: 16px; line-height: 1.65; }
+.legal p { margin: 10px 0; }
+.legal ul, .legal ol { margin: 8px 0 8px 22px; }
+.legal ul { list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li { margin: 6px 0; }
+.legal .caps { font-size: 14px; line-height: 1.6; }
+.legal a:not(.btn) { color: var(--red); font-weight: 700; text-decoration: underline; }
+.legal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; }
+
 /* ==========================================================================
    VetroBook API page
    ========================================================================== */
@@ -864,7 +880,23 @@ dialog.book-dialog { width: min(980px, 100% - 24px); }
 .terms-box summary { font-weight: 800; cursor: pointer; }
 .terms-box ul { margin: 6px 0 0 18px; list-style: disc; }
 .terms-box p { margin: 6px 0 0; }
-.terms-box h2 { display: none; }
+.terms-box h2 { margin: 14px 0 4px; font: 800 15px/1.3 var(--font-display); }
+.terms-box .legal-date { margin: 0 0 6px; font-size: 12px; opacity: .6; }
+.terms-box ol { margin: 6px 0 0 18px; list-style: decimal; }
+.docs-list { display: grid; gap: 10px; margin: 6px 0 14px; }
+.doc-item { padding: 12px 14px; border-radius: 18px; background: var(--f1); }
+.doc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.doc-row .chk { margin: 0; flex: 1; min-width: 0; align-items: center; }
+.doc-row small { color: var(--mute); font-weight: 600; }
+.doc-row code { font: 600 11px var(--font-mono); }
+.doc-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.doc-read { padding: 6px 14px; border: 0; border-radius: 999px; background: var(--ink); color: var(--cream); font: 700 12px var(--font-body); cursor: pointer; }
+.doc-read[aria-expanded="true"] { background: var(--red); }
+.doc-actions a { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--f2); color: var(--ink); font-weight: 800; }
+.doc-item .terms-box { margin-top: 10px; }
+.pay-agree { margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: var(--f1); font-weight: 600; font-size: 14px; line-height: 1.45; }
+.pay-agree a { color: var(--red); font-weight: 700; text-decoration: underline; }
+@media (max-width: 560px) { .doc-row { align-items: flex-start; flex-direction: column; } }
 .terms-ver { margin: 8px 0 14px; color: var(--mute); font-size: 13px; }
 .terms-ver code { font: 600 12px var(--font-mono); }
 .terms-ver a { color: var(--red); font-weight: 700; }
@@ -901,10 +933,36 @@ dialog.book-dialog { width: min(980px, 100% - 24px); }
 .pay-msg { margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: rgba(232, 80, 2, .14); font-size: 14px; font-weight: 600; }
 .pay-msg.is-bad { background: rgba(225, 37, 27, .14); color: var(--red); }
 .pay-extra { margin-top: 10px; }
+.pay-opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fffdf6; }
+.pay-term { margin-top: 14px; }
+.pay-term-l { margin: 0 0 6px; font: 700 13px var(--font-body); }
+.term-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.term-seg button { display: grid; justify-items: center; gap: 1px; padding: 10px 6px; border-radius: 16px; border: 1px solid rgba(21, 13, 11, .18); background: #fff; color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.term-seg button b { font: 800 18px var(--font-display); }
+.term-seg button span { color: var(--mute); font-size: 11px; font-weight: 700; }
+.term-seg button small { font-size: 13px; font-weight: 800; }
+.term-seg button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.term-seg button[aria-checked="true"] span { color: rgba(255, 241, 214, .7); }
+.pay-go { width: 100%; margin-top: 14px; }
+.pay-go[disabled] { opacity: .4; cursor: not-allowed; }
+@media (max-width: 420px) { .term-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .buy .demo-btn { color: var(--ink); background: var(--f1); border-color: var(--f2); }
 .key-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--ink); color: var(--cream); }
 .key-box code { flex: 1; min-width: 0; font: 600 14px var(--font-mono); overflow-wrap: anywhere; }
 .key-box .btn { background: var(--cream); color: var(--ink); }
+.pay-hint { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; background: rgba(232, 80, 2, .14); font-size: 13px; font-weight: 600; }
+.pay-note { margin: 14px 0 0; color: var(--mute); font-size: 12.5px; line-height: 1.5; }
+.pay-opt .tag { flex: none; white-space: nowrap; }
+.term-seg button:disabled { opacity: .4; cursor: not-allowed; }
+/* subscription.html: the same card, a two-way plan switch without the springs, and a quiet status line */
+.sub-sec { padding-top: clamp(110px, 12vw, 150px); }
+.sub-h1 { font-weight: 800; text-transform: uppercase; font-size: calc(clamp(27px, 4.6vw, 62px) * var(--ts)); line-height: 1.04; letter-spacing: -.035em; overflow-wrap: break-word; }
+.seg-plain button[aria-checked="true"] { background: var(--ink); }
+.seg-plain button:disabled { opacity: .4; cursor: not-allowed; }
+.sub-card .feats b { width: auto; height: auto; line-height: 22px; }
+.sub-gap { margin: 12px 4px; }
+.sub-email { margin-top: 14px; }
+.sub-status { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: rgba(46, 160, 90, .16); font-size: 14px; font-weight: 700; }
 @media (max-width: 560px) { .buy-steps li:not(.is-on) span { display: none; } .buy-steps li:not(.is-on) { flex: none; } }
 .donut-both { transition-delay: .25s; }
 .donut-n { font: 900 18.6cqw/1 var(--font-display); color: var(--cream); letter-spacing: 0; }

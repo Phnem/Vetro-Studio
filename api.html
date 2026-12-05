@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.vetrostudio.bid">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261124">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261205">
 </head>
 <body class="page-api">
   <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -281,7 +281,8 @@
               </div>
               <div class="plan">
                 <div class="name"><span class="roll-line" id="pname"></span></div>
-                <div class="price"><span class="cur">$</span><span class="num" id="price" aria-hidden="true"></span><span class="per" data-i18n="api.pl.per">per 30 days</span></div>
+                <div class="price"><span class="cur">$</span><span class="num" id="price" aria-hidden="true"></span><span class="per" data-i18n="buy.permo">per month</span></div>
+                <div class="bill" data-i18n="buy.valid">Monthly subscription through Polar.sh, cancel any time. Or a prepaid package of 30 to 365 days with lava.top or crypto.</div>
               </div>
               <ul class="feats" id="pfeats">
                 <li><span data-i18n="api.pl.sec">Burst per second</span><b class="roll-line" data-f="sec"></b></li>
@@ -299,7 +300,7 @@
           <section class="buy-pane" data-pane="2" hidden>
             <form class="buy-form" id="fProject" novalidate>
               <h3 data-i18n="buy.p2.t">About your project</h3>
-              <label class="fld"><span data-i18n="buy.name">Project name</span><input id="fName" maxlength="80" autocomplete="off"><i class="err"></i></label>
+              <label class="fld"><span data-i18n="buy.name">Project name</span><input id="fName" maxlength="80" autocomplete="off"><small data-i18n="buy.name.h">To renew a key, use exactly the same project name, e-mail and plan.</small><i class="err"></i></label>
               <label class="fld"><span data-i18n="buy.type">Type</span>
                 <select id="fType"><option value="site" data-i18n="buy.type.site">Website</option><option value="app" data-i18n="buy.type.app">Mobile app</option><option value="server" data-i18n="buy.type.server">Server</option><option value="other" data-i18n="buy.type.other">Other</option></select></label>
               <label class="fld"><span data-i18n="buy.desc">What it does</span><textarea id="fDesc" rows="3" maxlength="400"></textarea><i class="err"></i></label>
@@ -311,11 +312,31 @@
 
           <!-- 3. terms and signature -->
           <section class="buy-pane" data-pane="3" hidden>
-            <h3 data-i18n="buy.p3.t">Terms of use</h3>
-            <p class="buy-lede" data-i18n="buy.p3.d">Read the terms and sign them. This is the same text as on the documentation page; it is a working draft.</p>
-            <div class="terms-box" id="termsBox" tabindex="0" role="region" aria-label="Terms of use" data-i18n-attr="aria-label:apid.s.terms"><p data-i18n="buy.loading">Loading…</p></div>
-            <p class="terms-ver"><span data-i18n="buy.ver">Version</span> <code id="termsVer">…</code> · <a href="api-docs.html#terms" target="_blank" rel="noopener" data-i18n="buy.open">Open in a new tab ↗</a></p>
-            <label class="chk"><input type="checkbox" id="fAgree"><span data-i18n="buy.agree">I have read the terms of use and accept them</span></label>
+            <h3 data-i18n="buy.p3.t">Legal documents</h3>
+            <p class="buy-lede" data-i18n="buy.p3.d">Open each document to read it here or in a new tab, and tick it to confirm. You cannot continue until all three are ticked.</p>
+            <ul class="docs-list" id="docsList">
+              <li class="doc-item" data-doc="terms">
+                <div class="doc-row">
+                  <label class="chk"><input type="checkbox"><span><b data-i18n="buy.d.terms">I have read and accept the Terms of Service</b> <small>v <code class="doc-ver">…</code></small></span></label>
+                  <span class="doc-actions"><button class="doc-read" type="button" aria-expanded="false" data-i18n="buy.read">Read</button><a href="terms.html" target="_blank" rel="noopener" aria-label="Open in a new tab" data-i18n-attr="aria-label:buy.open.tab">↗</a></span>
+                </div>
+                <div class="terms-box" tabindex="0" hidden><p data-i18n="buy.loading">Loading…</p></div>
+              </li>
+              <li class="doc-item" data-doc="refund">
+                <div class="doc-row">
+                  <label class="chk"><input type="checkbox"><span><b data-i18n="buy.d.refund">I have read and accept the Refund Policy</b> <small>v <code class="doc-ver">…</code></small></span></label>
+                  <span class="doc-actions"><button class="doc-read" type="button" aria-expanded="false" data-i18n="buy.read">Read</button><a href="refund.html" target="_blank" rel="noopener" aria-label="Open in a new tab" data-i18n-attr="aria-label:buy.open.tab">↗</a></span>
+                </div>
+                <div class="terms-box" tabindex="0" hidden><p data-i18n="buy.loading">Loading…</p></div>
+              </li>
+              <li class="doc-item" data-doc="privacy">
+                <div class="doc-row">
+                  <label class="chk"><input type="checkbox"><span><b data-i18n="buy.d.privacy">I have read and accept the Privacy Policy</b> <small>v <code class="doc-ver">…</code></small></span></label>
+                  <span class="doc-actions"><button class="doc-read" type="button" aria-expanded="false" data-i18n="buy.read">Read</button><a href="privacy.html" target="_blank" rel="noopener" aria-label="Open in a new tab" data-i18n-attr="aria-label:buy.open.tab">↗</a></span>
+                </div>
+                <div class="terms-box" tabindex="0" hidden><p data-i18n="buy.loading">Loading…</p></div>
+              </li>
+            </ul>
             <label class="fld"><span data-i18n="buy.signer">Full name</span><input id="fSigner" maxlength="80" autocomplete="name"></label>
             <div class="sig" id="sigPad"></div>
             <div class="buy-nav"><button type="button" class="buy-back" data-back data-i18n="buy.back">Back</button><button class="btn btn-ink" id="next3" type="button" disabled><span data-i18n="buy.next">Next</span> <b>→</b></button></div>
@@ -325,11 +346,25 @@
           <section class="buy-pane" data-pane="4" hidden>
             <h3 data-i18n="buy.p4.t">Payment</h3>
             <dl class="buy-sum" id="buySum"></dl>
+            <label class="chk pay-agree"><input type="checkbox" id="fPayAgree"><span data-i18n-html="buy.pay.agree">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a>, and acknowledge that API access is a digital service activated immediately upon payment.</span></label>
             <div class="pay-list" role="group" aria-label="Payment method" data-i18n-attr="aria-label:buy.pay">
-              <button class="pay-opt" type="button" data-method="card"><span><b data-i18n="buy.m.card">Card, PayPal, Apple Pay, Google Pay</b><small data-i18n="buy.m.card.d">Worldwide, through Paddle</small></span><i class="tag" data-i18n="buy.soon">soon</i></button>
-              <button class="pay-opt" type="button" data-method="usdt"><span><b>USDT</b><small data-i18n="buy.m.usdt.d">Crypto, from any country</small></span><i class="tag" data-i18n="buy.soon">soon</i></button>
+              <button class="pay-opt" type="button" data-method="card" aria-pressed="false"><span><b data-i18n="buy.m.card">Card: monthly subscription</b><small data-i18n="buy.m.card.d">Through Polar.sh, our Merchant of Record. Renews automatically every month, cancel any time.</small></span><i class="tag" data-i18n="buy.soon">soon</i></button>
+              <button class="pay-opt" type="button" data-method="lava" aria-pressed="false"><span><b data-i18n="buy.m.lava">Local payment methods: prepaid package</b><small data-i18n="buy.m.lava.d">Through lava.top. One-time payment for 30 to 365 days, no auto-renewal.</small></span><i class="tag" data-i18n="buy.soon">soon</i></button>
+              <button class="pay-opt" type="button" data-method="usdt" aria-pressed="false"><span><b data-i18n="buy.m.usdt">Crypto (USDT, USDC): prepaid package</b><small data-i18n="buy.m.usdt.d">One-time payment for 30 to 365 days, no auto-renewal. You pick the coin and network on the payment page.</small></span><i class="tag" data-i18n="buy.soon">soon</i></button>
             </div>
+            <div class="pay-term" id="payTerm" hidden>
+              <p class="pay-term-l" data-i18n="buy.term">Package length</p>
+              <div class="term-seg" role="radiogroup" aria-label="Package length" data-i18n-attr="aria-label:buy.term">
+                <button type="button" role="radio" aria-checked="true" data-days="30"><b>30</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="90"><b>90</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="180"><b>180</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="365"><b>365</b><span data-i18n="buy.days">days</span><small></small></button>
+              </div>
+              <p class="pay-hint" id="payHint" role="note" hidden data-i18n="buy.hint.lava">lava.top does not sell Basic for 30 days. Pick 90 days or more, or pay by card or crypto.</p>
+            </div>
+            <button class="btn btn-ink pay-go" id="payGo" type="button" disabled><span id="payGoText"></span></button>
             <p class="pay-msg" id="payMsg" role="status" aria-live="polite" hidden></p>
+            <p class="pay-note" data-i18n="buy.cancel.note">Subscription by card: to cancel, use the link in the Polar receipt e-mail, or write to support@vetrostudio.bid. Questions about an order: the same address.</p>
             <div class="pay-extra" id="payExtra"><button class="demo-btn" id="dlCopy" type="button" data-i18n="buy.dl">Download my signed copy</button></div>
             <div class="buy-nav"><button type="button" class="buy-back" data-back data-i18n="buy.back">Back</button></div>
           </section>
@@ -339,10 +374,11 @@
             <h3 id="ordT"></h3>
             <p class="buy-lede" id="ordD"></p>
             <div class="key-box" id="keyBox" hidden><code id="keyVal"></code><button class="btn btn-ink" id="keyCopy" type="button" data-i18n="buy.copy">Copy</button></div>
+            <a class="btn btn-ink" id="ordAgain" href="api.html#buy" hidden><span data-i18n="buy.again">Try again</span> <b>→</b></a>
           </section>
         </div>
 
-<p class="fineprint reveal"><span data-i18n="api.pl.note">A key issued to a website works only from the domains you name in the form. Prices are in US dollars for 30 days.</span> <a class="inline-link" href="api-docs.html#terms" data-i18n="api.pl.terms">Terms of use ↗</a></p>
+<p class="fineprint reveal"><span data-i18n="api.pl.note">A key issued to a website works only from the domains you name in the form. Prices are in US dollars. A Polar.sh subscription renews every month until you cancel it; prepaid packages (lava.top, crypto) do not renew by themselves.</span> <a class="inline-link" href="terms.html" data-i18n="api.pl.terms">Terms of Service ↗</a></p>
         <div class="api-code glass-card reveal">
           <p class="kicker" data-i18n="api.a.quick">Quick start</p>
           <pre><code><b>Authorization:</b> Bearer vk_pro_…
@@ -380,16 +416,17 @@
     <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="index.html"><img src="vetro-studio-icon.png?v=3" alt="" width="36" height="36"><span>VETRO<b>API</b></span></a><p data-i18n="footer.api">A read-only API for a catalogue of books, anime, movies and series.</p></div>
       <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
-      <div><h4 data-i18n="footer.project">Project</h4><a href="api-docs.html" data-i18n="api.nav.docs">Docs</a><a href="https://github.com/Phnem/Vetro-Studio" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+      <div><h4 data-i18n="footer.project">Project</h4><a href="api-docs.html" data-i18n="api.nav.docs">Docs</a><a href="https://github.com/Phnem/Vetro-Studio" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=20261124"></script>
-  <script src="assets/js/screens.js?v=20261124"></script>
-  <script src="assets/js/mascot-core.js?v=20261124"></script>
-  <script src="assets/js/mascot.js?v=20261124"></script>
-  <script src="assets/js/site.js?v=20261124"></script>
-  <script src="assets/js/api.js?v=20261124"></script>
-  <script src="assets/js/buy.js?v=20261124"></script>
+  <script src="assets/js/i18n.js?v=20261205"></script>
+  <script src="assets/js/screens.js?v=20261205"></script>
+  <script src="assets/js/mascot-core.js?v=20261205"></script>
+  <script src="assets/js/mascot.js?v=20261205"></script>
+  <script src="assets/js/site.js?v=20261205"></script>
+  <script src="assets/js/api.js?v=20261205"></script>
+  <script src="assets/js/billing.js?v=20261205"></script>
+  <script src="assets/js/buy.js?v=20261205"></script>
 </body>
 </html>
