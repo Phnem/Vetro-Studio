@@ -959,6 +959,7 @@ dialog.book-dialog { width: min(980px, 100% - 24px); }
 .sub-h1 { font-weight: 800; text-transform: uppercase; font-size: calc(clamp(27px, 4.6vw, 62px) * var(--ts)); line-height: 1.04; letter-spacing: -.035em; overflow-wrap: break-word; }
 .seg-plain button[aria-checked="true"] { background: var(--ink); }
 .seg-plain button:disabled { opacity: .4; cursor: not-allowed; }
+.sub-card { margin-bottom: 16px; }
 .sub-card .feats b { width: auto; height: auto; line-height: 22px; }
 .sub-gap { margin: 12px 4px; }
 .sub-email { margin-top: 14px; }
@@ -1088,7 +1089,7 @@ dialog.book-dialog { width: min(980px, 100% - 24px); }
 @media (max-width: 1180px) {
   .main-nav { display: none; }
   .burger { display: block; }
-  .header-actions { margin-left: auto; }
+  .header-actions, .main-nav + .header-actions { margin-left: auto; }
 }
 @media (max-width: 1024px) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1126,7 +1127,7 @@ dialog.book-dialog { width: min(980px, 100% - 24px); }
 @media (max-width: 1024px) {
   .main-nav { display: none; }
   .burger { display: block; }
-  .header-actions { margin-left: auto; }
+  .header-actions, .main-nav + .header-actions { margin-left: auto; }
   .shots-grid { grid-template-columns: minmax(0, 1fr); }
   .vap-shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .vap-shot { grid-column: auto; }
