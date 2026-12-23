@@ -4,8 +4,9 @@
      of the highlight that leads is stiff, the one that trails is soft; the price rolls on digit drums.
    - Signature pad: rebuilt in plain JS from Kokonut UI's "signature-pad" (https://kokonutui.com, MIT, @dorianbaffier):
      the pen tip trails the pointer on a spring, the line width follows speed, strokes taper, clearing lifts the ink off.
-   - Payment: card (Paddle) and USDT call the billing routes of the API Worker, which do not
-     exist yet: BILLING.on stays false until they do. The contract of those routes is in docs/billing-front.md.
+   - Payment: card (Polar.sh), local methods (lava.top) and crypto (NOWPayments) call the billing Worker (assets/js/billing.js).
+     A method is offered only when GET /health says it is on, and only after the owner's go-ahead (VetroBilling.open).
+     The contract of the routes is in docs/billing-front.md.
    Everything the user types or the server returns is written with textContent, never innerHTML. */
 (() => {
   'use strict';
@@ -21,17 +22,23 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  const API = 'https://api.vetrostudio.bid';
-  const BILLING = { on: false };                                  // flips to true when POST /v1/billing/checkout exists
+  const VB = window.VetroBilling || { BASE: 'https://billing.vetrostudio.bid/v1/billing', open: false, health: () => Promise.resolve(null) };
+  // sale: what we know about selling right now. `state` is 'soon' (no go-ahead yet), 'check', 'off' (the Worker did not answer) or 'live'
+  const BILLING = { state: VB.open ? 'check' : 'soon', methods: { card: false, lava: false, usdt: false } };
+  const canPay = (m) => BILLING.state === 'live' && BILLING.methods[m] === true;
 
   const PLANS = {
     basic: { usd: 3, sec: 2, min: 30, day: 2000, max: '20 / 10', covers: false, index: false },
     pro: { usd: 7, sec: 5, min: 120, day: 20000, max: '50 / 40', covers: true, index: false },
     ultra: { usd: 12, sec: 20, min: 600, day: 200000, max: '50 / 40', covers: true, index: true },
   };
+  // prepaid packages (lava.top, USDT): price in US dollars by plan and length in days. Polar.sh sells the monthly subscription (PLANS[..].usd)
+  const PACK = { basic: { 30: 3, 90: 9, 180: 15, 365: 29 }, pro: { 30: 7, 90: 20, 180: 40, 365: 75 }, ultra: { 30: 12, 90: 35, 180: 69, 365: 129 } };
+  const DAYS = [30, 90, 180, 365];
+  const isPack = (m) => m === 'lava' || m === 'usdt';
   const ORDER = ['basic', 'pro', 'ultra'];
   const NAMES = { basic: 'Basic', pro: 'Pro', ultra: 'Ultra' };
-  const state = { plan: 'pro', name: '', type: 'site', desc: '', domains: [], email: '', signer: '', signature: null, signedAt: null, termsVersion: '' };
+  const state = { plan: 'pro', name: '', type: 'site', desc: '', domains: [], email: '', signer: '', signature: null, signedAt: null, termsVersion: '', method: null, days: 30 };
 
   /* ==========================================================================
      A tiny spring engine (the shape of shared/motion.js of the reference)
@@ -72,7 +79,7 @@
   }
 
   // digit drums: every column rolls to its digit, one after another; a leading zero closes its column
-  const DIG = 0.84;                                                  // width of one digit column, in em: Unbounded digits are wide
+  const DIG = 0.6;                                                   // width of one digit column, in em (tabular Literata digits); .rc in site.css has the same number
   function roller(node, n, px) {
     const cols = [];
     for (let i = 0; i < n; i += 1) {
@@ -175,7 +182,7 @@
     stepLis.forEach((li) => { const s = Number(li.dataset.s); li.classList.toggle('is-on', s === n); li.classList.toggle('is-done', s < n); });
     $('#buySteps').hidden = n === 5;
     if (n === 1) { place(true); paint(plan); }
-    if (n === 3) ensureTerms();
+    if (n === 3) ensureDocs();
     if (n === 4) renderSummary();
     if (scroll) buy.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }
@@ -208,33 +215,41 @@
     go(3);
   });
 
-  /* ---------- step 3: the terms and the signature ---------- */
-  const box = $('#termsBox'); const verEl = $('#termsVer');
-  let termsPromise = null;
+  /* ---------- step 3: three documents, each with its own tick, and the signature ---------- */
+  const DOCS = ['terms', 'refund', 'privacy'];
+  const docItems = {}; DOCS.forEach((d) => { docItems[d] = $(`.doc-item[data-doc="${d}"]`); });
+  state.docVersions = {};
+  let docsPromise = null;
   async function sha256(text) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
-  function ensureTerms() {
-    if (termsPromise) return termsPromise;
-    termsPromise = fetch('api-docs.html', { credentials: 'omit' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(async (html) => {
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const src = doc.getElementById('terms'); if (!src) throw new Error('no terms');
-        // the version is the hash of the English source text, so it does not depend on the page language
-        state.termsVersion = (await sha256(src.textContent.replace(/\s+/g, ' ').trim())).slice(0, 12);
-        verEl.textContent = state.termsVersion;
+  // fetches the three pages, fills the read-here boxes and works out each document's version
+  function ensureDocs() {
+    if (docsPromise) return docsPromise;
+    docsPromise = Promise.all(DOCS.map(async (d) => {
+      const item = docItems[d]; const box = $('.terms-box', item);
+      try {
+        const r = await fetch(`${d}.html`, { credentials: 'omit' });
+        if (!r.ok) throw new Error(r.status);
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const src = doc.getElementById('legalBody'); if (!src) throw new Error('no body');
         const copy = document.importNode(src, true);
-        const h = copy.querySelector('h2'); if (h) h.remove();
+        ['.eyebrow', 'h1', '.legal-links'].forEach((s) => { const n = copy.querySelector(s); if (n) n.remove(); });
         copy.removeAttribute('id');
-        copy.querySelectorAll('details').forEach((d) => { d.open = true; });
+        // the version is the hash of the English text of the page, so it does not depend on the page language
+        state.docVersions[d] = (await sha256(copy.textContent.replace(/\s+/g, ' ').trim())).slice(0, 12);
+        $('.doc-ver', item).textContent = state.docVersions[d];
         box.textContent = ''; box.appendChild(copy);
-        if (window.VetroI18n) window.VetroI18n.apply(box);
-        refreshNext3();
-      })
-      .catch(() => { termsPromise = null; box.textContent = T('buy.terms.fail', 'The terms could not be loaded here. Open them in a new tab, read them, then come back.'); });
-    return termsPromise;
+      } catch (e) { box.textContent = T('buy.terms.fail', 'The document could not be loaded here. Open it in a new tab, read it, then come back.'); }
+    })).then(() => { state.termsVersion = state.docVersions.terms || ''; refreshNext3(); });
+    return docsPromise;
   }
+  DOCS.forEach((d) => {
+    const item = docItems[d]; const box = $('.terms-box', item); const read = $('.doc-read', item);
+    read.addEventListener('click', () => { const open = box.hidden; box.hidden = !open; read.setAttribute('aria-expanded', String(open)); });
+    $('input[type="checkbox"]', item).addEventListener('change', () => refreshNext3());
+  });
 
   // ---- the signature pad (Kokonut UI, MIT; the numbers are the original's) ----
   function signaturePad(root, onChange) {
@@ -370,29 +385,86 @@
     return { refresh: emit };
   }
 
-  const agree = $('#fAgree'); const signer = $('#fSigner'); const next3 = $('#next3');
+  const signer = $('#fSigner'); const next3 = $('#next3');
   const pad = signaturePad($('#sigPad'), (svg) => { state.signature = svg; refreshNext3(); });
-  function refreshNext3() { next3.disabled = !(agree.checked && signer.value.trim().length >= 2 && state.signature && state.termsVersion); }
-  agree.addEventListener('change', refreshNext3); signer.addEventListener('input', refreshNext3);
+  // no way past this step until each document is ticked, the name is typed and the signature is drawn
+  function refreshNext3() { next3.disabled = !(DOCS.every((d) => $('input[type="checkbox"]', docItems[d]).checked && state.docVersions[d]) && signer.value.trim().length >= 2 && state.signature); }
+  signer.addEventListener('input', refreshNext3);
   next3.addEventListener('click', () => { state.signer = signer.value.trim(); state.signedAt = new Date().toISOString(); go(4); });
 
   /* ---------- step 4: payment ---------- */
-  function renderSummary() {
-    const d = PLANS[state.plan]; const sum = $('#buySum'); sum.textContent = '';
+  // the payment step starts with the policies unchecked, and no way to pay is active until they are accepted
+  const payAgree = $('#fPayAgree'); const payGo = $('#payGo'); const term = $('#payTerm'); const termBtns = $$('#payTerm button');
+  const amount = () => (isPack(state.method) ? PACK[state.plan][state.days] : PLANS[state.plan].usd);
+  function planText() {
+    const n = NAMES[state.plan];
+    if (isPack(state.method)) return `${n} · ${state.days} ${T('buy.days', 'days')} · $${amount()} (${T('buy.sum.pack', 'prepaid, no auto-renewal')})`;
+    if (state.method === 'card') return `${n} · $${amount()} ${T('buy.permo', 'per month')} (${T('buy.sum.sub', 'monthly subscription, cancel any time')})`;
+    return `${n} · $${PLANS[state.plan].usd} ${T('buy.permo', 'per month')}`;
+  }
+  function buildSummary() {
+    const sum = $('#buySum'); sum.textContent = '';
     const row = (k, v) => { const wrap = el('div'); wrap.append(el('dt', null, k), el('dd', null, v)); sum.append(wrap); };
-    row(T('buy.sum.plan', 'Plan'), `${NAMES[state.plan]} · $${d.usd} / ${T('buy.sum.30', '30 days')}`);
+    row(T('buy.sum.plan', 'Plan'), planText());
     row(T('buy.name', 'Project name'), state.name);
     if (state.domains.length) row(T('buy.sum.dom', 'Domains'), state.domains.join(', '));
     row(T('buy.email.s', 'E-mail'), state.email);
     row(T('buy.sum.sign', 'Signed by'), `${state.signer} · ${new Date(state.signedAt).toLocaleString(lang() === 'ru' ? 'ru-RU' : 'en-GB')}`);
-    $$('.pay-opt').forEach((b) => { const m = b.dataset.method; const off = !BILLING.on; b.disabled = off; $('.tag', b).hidden = !off; });
+  }
+  // keeps the method buttons, the package lengths, the price on the pay button and the summary in step with the choice
+  // lava.top has no 30-day Basic offer (its lowest price is above $3): that one combination is not sold there
+  const noLava30 = () => state.method === 'lava' && state.plan === 'basic';
+  function syncPay() {
+    if (state.method && !canPay(state.method) && BILLING.state === 'live') state.method = null;
+    if (noLava30() && state.days === 30) state.days = 90;
+    $$('.pay-opt').forEach((b) => {
+      const m = b.dataset.method; const ok = canPay(m);
+      b.setAttribute('aria-pressed', String(m === state.method));
+      b.disabled = !ok;
+      const tag = $('.tag', b); tag.hidden = ok; tag.textContent = T(BILLING.state === 'soon' || BILLING.state === 'check' ? 'buy.soon' : 'buy.na', BILLING.state === 'soon' || BILLING.state === 'check' ? 'soon' : 'unavailable');
+    });
+    term.hidden = !isPack(state.method);
+    termBtns.forEach((b) => {
+      const d = Number(b.dataset.days); const blocked = d === 30 && noLava30();
+      b.setAttribute('aria-checked', String(d === state.days)); b.disabled = blocked; $('small', b).textContent = blocked ? '—' : `$${PACK[state.plan][d]}`;
+    });
+    $('#payHint').hidden = !noLava30();
+    let label = T('buy.go.pick', 'Choose a payment method');
+    if (isPack(state.method)) label = T('buy.go.pack', 'Pay ${p} for {d} days').replace('{p}', amount()).replace('{d}', state.days);
+    else if (state.method === 'card') label = T('buy.go.sub', 'Subscribe for ${p} per month').replace('{p}', amount());
+    $('#payGoText').textContent = label;
+    payGo.disabled = !(canPay(state.method) && payAgree.checked);
+    buildSummary();
+  }
+  payAgree.addEventListener('change', syncPay);
+  $$('.pay-opt').forEach((b) => b.addEventListener('click', () => { if (!canPay(b.dataset.method)) return; state.method = b.dataset.method; syncPay(); }));
+  termBtns.forEach((b) => b.addEventListener('click', () => { if (b.disabled) return; state.days = Number(b.dataset.days); syncPay(); }));
+  // what the sale looks like: the message under the pay button follows the health check
+  function saleNote() {
+    if (BILLING.state === 'live') { if (!Object.values(BILLING.methods).some(Boolean)) msg('buy.pay.none', 'No payment method is available right now. Try again later or write to support@vetrostudio.bid.', true); else $('#payMsg').hidden = true; }
+    else if (BILLING.state === 'off') msg('buy.pay.off', 'Payment is temporarily unavailable. Try again later or write to support@vetrostudio.bid. You can keep a copy of what you signed.', true);
+    else if (BILLING.state === 'soon') msg('buy.pay.soon', 'Payment on the site is not open yet: card and crypto will open here soon. Meanwhile you can keep a copy of what you signed.');
+    else msg('buy.pay.wait2', 'Checking which payment methods are available…');
+  }
+  function renderSummary() {
+    payAgree.checked = false; syncPay();
     $('#payExtra').hidden = false;
-    if (BILLING.on) $('#payMsg').hidden = true; else msg('buy.pay.soon', 'Payment on the site is being connected: card and USDT will open here soon. Meanwhile you can keep a copy of what you signed.');
+    saleNote();
+  }
+  // asks the billing Worker which methods are on; nothing is offered if it does not answer
+  function checkSale() {
+    if (!VB.open) { BILLING.state = 'soon'; return Promise.resolve(); }
+    BILLING.state = 'check';
+    return VB.health().then((h) => {
+      if (!h || !h.methods) { BILLING.state = 'off'; return; }
+      BILLING.state = 'live';
+      ['card', 'lava', 'usdt'].forEach((m) => { BILLING.methods[m] = h.methods[m] === true; });
+    }).then(() => { if (current === 4) { syncPay(); saleNote(); } });
   }
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function agreementFile() {
-    const d = PLANS[state.plan];
-    const rows = [['Service', 'Vetro API'], ['Plan', `${NAMES[state.plan]}, $${d.usd} for 30 days`], ['Project', state.name], ['Type', state.type], ['Description', state.desc], ['Domains', state.domains.join(', ') || '-'], ['E-mail', state.email], ['Signed by', state.signer], ['Signed at (UTC)', state.signedAt], ['Terms version', `${state.termsVersion} (hash of the English text of ${location.origin}/api-docs.html#terms)`], ['Language', lang()]];
+    const how = isPack(state.method) ? `${state.days}-day prepaid package, $${amount()}, no auto-renewal` : state.method === 'card' ? `monthly subscription, $${amount()} per month, cancel any time` : `$${PLANS[state.plan].usd} per month`;
+    const rows = [['Service', 'Vetro API'], ['Plan', `${NAMES[state.plan]}: ${how}`], ['Project', state.name], ['Type', state.type], ['Description', state.desc], ['Domains', state.domains.join(', ') || '-'], ['E-mail', state.email], ['Signed by', state.signer], ['Signed at (UTC)', state.signedAt], ['Terms of Service (version)', state.docVersions.terms], ['Refund Policy (version)', state.docVersions.refund], ['Privacy Policy (version)', state.docVersions.privacy], ['Accepted', 'Terms of Service, Refund Policy and Privacy Policy, each ticked separately (versions are hashes of the English text of the pages)'], ['Language', lang()]];
     const html = `<!doctype html><meta charset="utf-8"><title>Vetro API: agreement</title><body style="font:16px/1.5 system-ui;max-width:640px;margin:40px auto;padding:0 16px"><h1>Vetro API: accepted terms of use</h1><table cellpadding="6">${rows.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table><h2>Signature</h2><div style="border:1px solid #999;padding:8px;max-width:420px">${state.signature || ''}</div><p style="color:#666">This file is your own copy. It is not stored on the site unless an order was created.</p></body>`;
     return new Blob([html], { type: 'text/html' });
   }
@@ -401,52 +473,101 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   const msg = (key, fb, bad) => { const m = $('#payMsg'); m.textContent = T(key, fb); m.classList.toggle('is-bad', !!bad); m.hidden = false; };
-  async function checkout(method) {
-    msg('buy.pay.wait', 'Creating the order…');
-    try {
-      const r = await fetch(`${API}/v1/billing/checkout`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: state.plan, method, lang: lang(), email: state.email, project: { name: state.name, type: state.type, description: state.desc, domains: state.domains }, contract: { signer: state.signer, signedAt: state.signedAt, termsVersion: state.termsVersion, signatureSvg: state.signature } }),
-      });
-      if (!r.ok) throw new Error(r.status);
-      const data = await r.json();
-      if (typeof data.url !== 'string' || !/^https:\/\//i.test(data.url)) throw new Error('bad url');
-      location.assign(data.url);
-    } catch (e) { msg('buy.pay.fail', 'The order could not be created. Try again in a moment.', true); }
+  // what to tell the buyer for each error code of POST /checkout (docs/billing-front.md, "Errors")
+  const ERR = {
+    bad_method: ['buy.err.method', 'This payment method is not sold for this plan and length. Pick another method or another length.'],
+    bad_signature: ['buy.err.sig', 'The signature was not accepted. Go back one step and draw it again.'],
+    price_mismatch: ['buy.err.price', 'The price has changed. Check the amount on the button and try again.'],
+    forbidden: ['buy.err.forbidden', 'We cannot create this order. Write to support@vetrostudio.bid.'],
+    key_limit: ['buy.err.keylimit', 'You already have the maximum number of active keys for this plan (Basic 1, Pro 2, Ultra 5). To extend one, buy the same plan with exactly the same project name, or write to support@vetrostudio.bid.'],
+    subscription_active: ['buy.err.subactive', 'This project is already paid by a subscription, so a second order is not needed.'],
+    too_large: ['buy.err.large', 'The request is too large, usually because of the signature. Clear it and draw a simpler one.'],
+    rate_limited: ['buy.err.rate', 'Too many orders in a short time. Wait a few minutes and try again.'],
+    provider_error: ['buy.err.provider', 'The payment provider did not create the payment. Try another method or try again later.'],
+    method_unavailable: ['buy.err.unavail', 'This method is not available right now. Pick another one.'],
+  };
+  // a field the server did not accept: back to the step where it lives, with the field marked
+  const FIELD = { name: [2, f.name], description: [2, f.desc], domains: [2, f.domains], email: [2, f.email], type: [2, f.type], project: [2, f.name], signer: [3, signer], termsVersion: [3, null], documents: [3, null], contract: [3, null] };
+  function rejectField(field) {
+    const hit = FIELD[field];
+    if (!hit) { msg('buy.err.field', 'The order was not accepted. Reload the page and try again.', true); return; }
+    go(hit[0]);
+    const input = hit[1];
+    if (!input) { docsPromise = null; ensureDocs(); return; }          // a document version the server does not know: fetch the texts again
+    const holder = input.closest('.fld');
+    if (holder && holder.querySelector('.err')) showErr(input, 'buy.err.bad', 'The server did not accept this value.');
+    input.focus();
   }
-  $$('.pay-opt').forEach((b) => b.addEventListener('click', () => {
-    if (BILLING.on) checkout(b.dataset.method);
-  }));
+  let sending = false;
+  async function checkout() {
+    if (sending || !canPay(state.method) || !payAgree.checked) return;
+    sending = true; payGo.disabled = true;
+    msg('buy.pay.wait', 'Creating the order…');
+    const method = state.method; const pack = isPack(method);
+    const fail = (code, field) => {
+      sending = false; syncPay();
+      if (code === 'bad_field') { rejectField(field); return; }
+      if (code === 'method_unavailable') { BILLING.methods[method] = false; if (state.method === method) state.method = null; syncPay(); }
+      const e = ERR[code]; if (e) msg(e[0], e[1], true); else msg('buy.pay.fail', 'The order could not be created. Try again in a moment.', true);
+    };
+    let r; let data = null;
+    try {
+      r = await fetch(`${VB.BASE}/checkout`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+        // billing: Polar.sh is a monthly subscription (30 days), lava.top and crypto are one-time prepaid packages of `days` days
+        body: JSON.stringify({ plan: state.plan, method, billing: pack ? 'one_time' : 'subscription', days: pack ? state.days : 30, expectedAmountUsd: amount(), lang: lang(), policiesAccepted: true, email: state.email, project: { name: state.name, type: state.type, description: state.desc, domains: state.domains }, contract: { signer: state.signer, signedAt: state.signedAt, termsVersion: state.termsVersion, documents: state.docVersions, signatureSvg: state.signature } }),
+      });
+    } catch (e) { fail(null); return; }
+    try { data = await r.json(); } catch (e) { /* no body */ }
+    if (r.ok && data && typeof data.url === 'string' && /^https:\/\//i.test(data.url)) {
+      msg('buy.pay.go', 'Taking you to the payment page…');
+      location.assign(data.url); return;
+    }
+    fail(data && data.error, data && data.field);
+  }
+  payGo.addEventListener('click', checkout);
+  // coming back with the browser's back button must not leave the pay button stuck
+  window.addEventListener('pageshow', (e) => { if (e.persisted && sending) { sending = false; syncPay(); saleNote(); } });
 
   /* ---------- the result: ?order=<id> after a payment ---------- */
+  // The provider sends the buyer back to one address whatever happened, so this page works out the outcome itself.
+  // The key is released by the provider's event, not by the browser's return: "pending" right after paying is normal.
+  // Cards confirm in seconds, local methods and crypto can take minutes: poll for 15 minutes, then say so softly.
   function showOrder(id) {
     go(5, false);
-    const title = $('#ordT'); const text = $('#ordD'); const keyBox = $('#keyBox'); let tries = 0;
+    const title = $('#ordT'); const text = $('#ordD'); const keyBox = $('#keyBox'); const again = $('#ordAgain'); const started = Date.now();
     const set = (tk, tf, dk, df) => { title.textContent = T(tk, tf); text.textContent = T(dk, df); };
-    set('buy.ord.wait', 'Waiting for the payment…', 'buy.ord.waitd', 'The key appears here as soon as the payment is confirmed. This usually takes a few seconds.');
+    // the order number works as a key to the one-time view of the key, so it leaves the address once there is an outcome
+    const settled = () => { try { const u = new URL(location.href); u.searchParams.delete('order'); history.replaceState(null, '', u); } catch (e) { /* ignore */ } };
+    set('buy.ord.wait', 'Waiting for the payment…', 'buy.ord.waitd', 'The key appears here as soon as the payment is confirmed: seconds for a card, a few minutes for local methods and crypto. You can leave this page open.');
     const poll = async () => {
-      tries += 1;
       try {
-        const r = await fetch(`${API}/v1/billing/order/${encodeURIComponent(id)}`);
-        const data = r.ok ? await r.json() : null;
-        if (data && data.status === 'paid' && typeof data.key === 'string') {
-          set('buy.ord.paid', 'Your key', 'buy.ord.paidd', 'Copy it now: it is shown once, and the service stores only its hash. Send it in an Authorization header.');
-          $('#keyVal').textContent = data.key; keyBox.hidden = false;
-          try { const u = new URL(location.href); u.searchParams.delete('order'); history.replaceState(null, '', u); } catch (e) { /* ignore */ }
-          return;
+        const r = await fetch(`${VB.BASE}/order/${encodeURIComponent(id)}`, { credentials: 'omit', cache: 'no-store' });
+        if (r.status === 404) { set('buy.ord.nf', 'Order not found', 'buy.ord.nfd', 'This order number is not valid. Open the link from your payment page again, or write to support@vetrostudio.bid.'); again.hidden = false; settled(); return; }
+        const data = r.ok ? await r.json() : null;      // 429 and 5xx fall through: ask again a little later
+        if (data && data.status === 'paid') {
+          if (typeof data.key === 'string') {
+            set('buy.ord.paid', 'Your key', 'buy.ord.paidd', 'Copy it now: it is shown once, and the service stores only its hash. It is also sent to your e-mail. Send it in an Authorization header.');
+            $('#keyVal').textContent = data.key; keyBox.hidden = false;
+          } else if (data.renewed === true) set('buy.ord.renew', 'Access extended', 'buy.ord.renewd', 'This was a renewal: no new key was issued, the term of your existing key was extended.');
+          else set('buy.ord.sent', 'Paid', 'buy.ord.sentd', 'The key was already shown or sent: look in your e-mail. If it is not there, write to support@vetrostudio.bid.');
+          settled(); return;
         }
-        if (data && data.status === 'failed') { set('buy.ord.fail', 'The payment did not go through', 'buy.ord.faild', 'No money was taken for this order. You can start again.'); return; }
+        if (data && data.status === 'failed') { set('buy.ord.fail', 'The payment did not go through', 'buy.ord.faild', 'The order was cancelled, failed, expired or refunded. You can start again.'); again.hidden = false; settled(); return; }
       } catch (e) { /* network: try again */ }
-      if (tries < 40) setTimeout(poll, 3000); else set('buy.ord.late', 'Still waiting', 'buy.ord.lated', 'The payment is not confirmed yet. Your key will be sent to your e-mail, or write to us with the order number.');
+      const waited = Date.now() - started;
+      if (waited < 15 * 60 * 1000) setTimeout(poll, waited < 2 * 60 * 1000 ? 3000 : 6000);
+      else set('buy.ord.late', 'Still processing', 'buy.ord.lated', 'The payment is still being processed. When it goes through, the key will be sent to your e-mail. Nothing more is needed from you.');
     };
     poll();
   }
   $('#keyCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#keyVal').textContent); $('#keyCopy').textContent = T('buy.copied', 'Copied'); } catch (e) { /* ignore */ } });
 
-  document.addEventListener('langchange', () => { if (plan) paint(plan, true); if (current === 4) renderSummary(); pad.refresh(); });
+  document.addEventListener('langchange', () => { if (plan) paint(plan, true); if (current === 4) { syncPay(); saleNote(); } pad.refresh(); });
 
   const params = new URLSearchParams(location.search);
   pick(PLANS[params.get('plan')] ? params.get('plan') : 'pro', true);
   const order = params.get('order');
+  checkSale();
   if (order && /^[\w-]{6,64}$/.test(order)) { showOrder(order); buy.scrollIntoView({ block: 'start' }); }
 })();

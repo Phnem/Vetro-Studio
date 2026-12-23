@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#c92216">
+  <title data-i18n="sub.title">Vetro subscription — Pro and Ultra for the app</title>
+  <meta name="description" content="Pro and Ultra subscription for Vetro Collection: cloud subtitle translation and the AI assistant. Pay by card, local methods or crypto." data-i18n-attr="content:sub.desc">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vetro subscription">
+  <meta property="og:description" content="Pro and Ultra for Vetro Collection: cloud subtitle translation and the AI assistant.">
+  <meta property="og:image" content="https://vetrostudio.bid/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png?v=3">
+  <link rel="shortcut icon" href="favicon.ico?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://billing.vetrostudio.bid">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261224">
+</head>
+<body class="page-collection">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-pill glass">
+      <a class="brand" href="index.html" aria-label="Vetro Studio"><img src="favicon.png?v=3" alt="" width="36" height="36"><span>VETRO<b data-i18n="nav.collection.up">COLLECTION</b></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Studio</a>
+        <a href="collection.html" data-i18n="nav.collection">Collection</a>
+        <a href="api.html">API</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
+        <a class="pill-cta" href="collection.html#download"><span data-i18n="col.nav.get">Get the app</span> <i>↓</i></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobileSheet" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
+    <div class="mobile-sheet-panel glass">
+      <p class="sheet-tag" data-i18n="nav.navigation">Navigation</p>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html"><span>01</span><b>Vetro Studio</b><i>↗</i></a>
+        <a href="collection.html"><span>02</span><b data-i18n="nav.collection">Collection</b><i>↗</i></a>
+        <a href="api.html"><span>03</span><b>API</b><i>↗</i></a>
+        <a href="collection.html#download" class="is-accent"><span>04</span><b data-i18n="col.nav.get">Get the app</b><i>↓</i></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="api-access sub-sec theme-field section" aria-labelledby="sub-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow" data-i18n="sub.eyebrow">Vetro Collection · Pro and Ultra</p>
+          <h1 id="sub-title" class="sub-h1" data-i18n-html="sub.h1">The app,<br><em>unlocked.</em></h1>
+          <p class="section-lede" data-i18n="sub.lede">Cloud subtitle translation and the AI assistant inside the app. Open this page from the app, pick a plan and pay: the subscription appears in the app by itself.</p>
+        </div>
+
+        <div class="buy" id="sub">
+          <!-- the status of what the buyer already has -->
+          <p class="sub-status" id="subStatus" role="status" aria-live="polite" hidden></p>
+
+          <!-- the result after a payment: ?app_order=aso_… -->
+          <section id="subResult" hidden>
+            <h3 id="resT"></h3>
+            <p class="buy-lede" id="resD"></p>
+            <a class="btn btn-ink" id="resAgain" href="collection.html" hidden><span data-i18n="sub.res.open">Back to Vetro Collection</span> <b>→</b></a>
+          </section>
+
+          <!-- the shop -->
+          <section id="subShop">
+            <div class="pcard sub-card">
+              <div class="seg seg-plain" id="subSeg" role="radiogroup" aria-label="Plan" data-i18n-attr="aria-label:buy.plan">
+                <button type="button" role="radio" aria-checked="true" data-plan="pro">Pro</button>
+                <button type="button" role="radio" aria-checked="false" data-plan="ultra">Ultra</button>
+              </div>
+              <div class="plan">
+                <div class="name"><span id="sName">Pro</span></div>
+                <div class="price"><span class="cur">$</span><span class="num" id="sPrice">5</span><span class="per" id="sPer">per month</span></div>
+                <div class="bill" id="sBill">Choose how to pay below: a monthly card subscription or a prepaid package.</div>
+              </div>
+              <ul class="feats">
+                <li><span data-i18n="sub.f1">Cloud subtitle translation</span><b aria-label="yes">✓</b></li>
+                <li><span data-i18n="sub.f2">AI assistant in the app</span><b aria-label="yes">✓</b></li>
+                <li><span data-i18n="sub.f3">Assistant questions per month</span><b id="sQ">150</b></li>
+              </ul>
+            </div>
+
+            <p class="buy-lede sub-gap" id="subPlanHint" hidden></p>
+
+            <div class="pay-list" role="group" aria-label="Payment method" data-i18n-attr="aria-label:buy.pay">
+              <button class="pay-opt" type="button" data-method="card" aria-pressed="false" disabled><span><b data-i18n="sub.m.card">Card: monthly subscription</b><small data-i18n="sub.m.card.d">Through Polar.sh. Renews automatically every month, cancel any time.</small></span><i class="tag">soon</i></button>
+              <button class="pay-opt" type="button" data-method="lava" aria-pressed="false" disabled><span><b data-i18n="buy.m.lava">Local payment methods: prepaid package</b><small data-i18n="buy.m.lava.d">Through lava.top. One-time payment for 30 to 365 days, no auto-renewal.</small></span><i class="tag">soon</i></button>
+              <button class="pay-opt" type="button" data-method="usdt" aria-pressed="false" disabled><span><b data-i18n="buy.m.usdt">Crypto (USDT, USDC): prepaid package</b><small data-i18n="buy.m.usdt.d">One-time payment for 30 to 365 days, no auto-renewal. You pick the coin and network on the payment page.</small></span><i class="tag">soon</i></button>
+            </div>
+
+            <div class="pay-term" id="subTerm" hidden>
+              <p class="pay-term-l" data-i18n="buy.term">Package length</p>
+              <div class="term-seg" role="radiogroup" aria-label="Package length" data-i18n-attr="aria-label:buy.term">
+                <button type="button" role="radio" aria-checked="true" data-days="30"><b>30</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="90"><b>90</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="180"><b>180</b><span data-i18n="buy.days">days</span><small></small></button>
+                <button type="button" role="radio" aria-checked="false" data-days="365"><b>365</b><span data-i18n="buy.days">days</span><small></small></button>
+              </div>
+            </div>
+
+            <label class="fld sub-email" id="subEmailWrap" hidden><span data-i18n="sub.email">E-mail for the lava.top invoice</span><input id="subEmail" type="email" autocomplete="email" spellcheck="false"><small data-i18n="sub.email.h">Used only to issue the invoice. We do not store it.</small><i class="err"></i></label>
+
+            <label class="chk pay-agree"><input type="checkbox" id="subAgree" disabled><span data-i18n-html="sub.agree">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a>, and acknowledge that the subscription is a digital service activated immediately upon payment.</span></label>
+
+            <button class="btn btn-ink pay-go" id="subGo" type="button" disabled><span id="subGoText"></span></button>
+            <p class="pay-msg" id="subMsg" role="status" aria-live="polite" hidden></p>
+            <p class="pay-note" data-i18n="sub.note">The subscription belongs to the app you opened this page from, not to an e-mail address. Card subscription: to cancel, use the link in the Polar receipt e-mail, or write to support@vetrostudio.bid. Prepaid packages do not renew: extend them from the app.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer theme-field sky">
+    <div class="scape scape-b" aria-hidden="true"></div>
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><a class="brand" href="index.html"><img src="favicon.png?v=3" alt="" width="36" height="36"><span>VETRO<b data-i18n="nav.collection.up">COLLECTION</b></span></a><p data-i18n="footer.col">Collect, watch, read, listen and remember.</p></div>
+      <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
+      <div><h4 data-i18n="footer.project">Project</h4><a href="https://github.com/Phnem/Vetro" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js?v=20261224"></script>
+  <script src="assets/js/billing.js?v=20261224"></script>
+  <script src="assets/js/subscription.js?v=20261224"></script>
+  <script src="assets/js/site.js?v=20261224"></script>
+</body>
+</html>

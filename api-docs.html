@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e1251b">
+  <meta name="theme-color" content="#f3b45c">
   <title data-i18n="apid.title">Vetro API documentation — keys, plans and endpoints</title>
   <meta name="description" content="Documentation of the Vetro API, a catalogue of books, anime, movies and series: how to get a key, plans, authentication, endpoints, response fields, errors, limits and terms of use." data-i18n-attr="content:apid.desc">
   <meta property="og:type" content="website">
@@ -16,11 +16,10 @@
   <link rel="apple-touch-icon" href="vetro-studio-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261124">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261224">
 </head>
 <body class="page-api page-docs">
-  <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -59,11 +58,12 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="col-hero modules-hero theme-red">
+    <section class="col-hero modules-hero theme-field sky">
+      <div class="scape" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><i class="pulse"></i><span data-i18n="apid.eyebrow">Documentation · API v1</span></p>
-          <h1 data-i18n-html="apid.h1">api<br><em>docs.</em></h1>
+          <h1 data-i18n-html="apid.h1">API<br><em>docs.</em></h1>
           <p class="hero-lede" data-i18n="apid.lede">Everything you need to call the Vetro catalogue API (books, anime, movies and series): keys and plans, authentication, endpoints, response fields, errors and limits.</p>
           <div class="hero-actions">
             <a class="btn btn-cream" href="#key"><span data-i18n="apid.cta.key">Get a key</span> <b>↓</b></a>
@@ -88,7 +88,6 @@
 
     <!-- DOCS -->
     <section class="docs theme-cream section" aria-label="Documentation" data-i18n-attr="aria-label:apid.aria">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap docs-grid">
         <nav class="docs-nav glass" id="docsNav" aria-label="On this page" data-i18n-attr="aria-label:apid.nav.on">
           <p data-i18n="apid.nav.on">On this page</p>
@@ -101,7 +100,7 @@
           <a href="#errors" data-i18n="apid.s.errors">Errors and limits</a>
           <a href="#quickstart" data-i18n="apid.s.quick">Quick start</a>
           <a href="#tech" data-i18n="apid.s.tech">Technical notes</a>
-          <a href="#terms" data-i18n="apid.s.terms">Terms of use</a>
+          <a href="#terms" data-i18n="apid.s.terms">Legal</a>
         </nav>
 
         <div class="docs-body">
@@ -117,7 +116,7 @@
                   <tr><td data-i18n="apid.ov.proto">Protocol</td><td data-i18n="apid.ov.proto.v">HTTPS only, CORS enabled for browsers</td></tr>
                   <tr><td data-i18n="apid.ov.cat">Catalogue</td><td data-i18n="apid.ov.cat.v">About 294,000 books and audiobooks and over 200,000 anime, movies and series (titles in Russian, English, romaji and the original language), refreshed regularly</td></tr>
                   <tr><td data-i18n="apid.ov.acc">Access</td><td data-i18n="apid.ov.acc.v">An API key per client, bought on the site, in three plans</td></tr>
-                  <tr><td data-i18n="apid.ov.av">Availability</td><td data-i18n-html="apid.ov.av.v">Best effort, no uptime guarantee (see the <a href="#terms">terms of use</a>)</td></tr>
+                  <tr><td data-i18n="apid.ov.av">Availability</td><td data-i18n-html="apid.ov.av.v">Best effort, no uptime guarantee (see the <a href="terms.html">Terms of Service</a>)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -143,7 +142,7 @@
             <ol class="doc-steps">
               <li data-i18n-html="apid.k1">Open the <a href="api.html#buy">plan picker</a> on the API page and choose a plan.</li>
               <li data-i18n="apid.k2">Describe your project: its name, a short description, the kind (website, mobile app, server, other), the domains (for websites) and your e-mail.</li>
-              <li data-i18n-html="apid.k3">Read and sign the <a href="#terms">terms of use</a>, then pay for the plan (US dollars, 30 days per payment).</li>
+              <li data-i18n-html="apid.k3">Read and sign the <a href="terms.html">Terms of Service</a>, <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>, then pay for the plan (US dollars, 30 days per payment).</li>
               <li data-i18n-html="apid.k4">The site shows your key <b>once</b>. The service stores only a hash of it. If you lose the key, write to the owner (contact on the Vetro Studio site).</li>
             </ol>
           </section>
@@ -151,16 +150,28 @@
           <!-- 03 plans -->
           <section class="doc-sec" id="plans">
             <h2><span>03</span><b data-i18n="apid.s.plans">Plans</b></h2>
-            <p data-i18n="apid.pl.p">Prices are in US dollars for 30 days. Limits below are the current ones.</p>
+            <p data-i18n="apid.pl.p">Prices are in US dollars. A card payment through Polar.sh is a monthly subscription that renews until you cancel it; prepaid packages (lava.top, crypto) do not renew. Limits below are the current ones.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
                 <thead>
-                  <tr><th data-i18n="apid.th.plan">Plan</th><th data-i18n="apid.th.sec">Per second</th><th data-i18n="api.pl.min">Per minute</th><th data-i18n="api.pl.day">Per day (UTC)</th><th data-i18n="api.pl.max">limit / ids max</th><th data-i18n="api.pl.covers">Covers</th><th data-i18n="api.pl.index">Offline index</th><th data-i18n="apid.th.price">Price per 30 days</th></tr>
+                  <tr><th data-i18n="apid.th.plan">Plan</th><th data-i18n="apid.th.sec">Per second</th><th data-i18n="api.pl.min">Per minute</th><th data-i18n="api.pl.day">Per day (UTC)</th><th data-i18n="api.pl.max">limit / ids max</th><th data-i18n="api.pl.covers">Covers</th><th data-i18n="api.pl.index">Offline index</th><th data-i18n="apid.th.price">Subscription, per month</th></tr>
                 </thead>
                 <tbody>
                   <tr><td>Basic</td><td class="num-cell">2</td><td class="num-cell" data-n="30">30</td><td class="num-cell" data-n="2000">2,000</td><td class="num-cell">20 / 10</td><td data-i18n="api.pl.no">no</td><td data-i18n="api.pl.no">no</td><td class="num-cell">$3</td></tr>
                   <tr><td>Pro</td><td class="num-cell">5</td><td class="num-cell" data-n="120">120</td><td class="num-cell" data-n="20000">20,000</td><td class="num-cell">50 / 40</td><td data-i18n="api.pl.yes">yes</td><td data-i18n="api.pl.no">no</td><td class="num-cell">$7</td></tr>
                   <tr><td>Ultra</td><td class="num-cell">20</td><td class="num-cell" data-n="600">600</td><td class="num-cell" data-n="200000">200,000</td><td class="num-cell">50 / 40</td><td data-i18n="api.pl.yes">yes</td><td data-i18n="api.pl.yes">yes</td><td class="num-cell">$12</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 data-i18n="apid.pk.h">Prepaid packages (lava.top, crypto)</h3>
+            <p data-i18n="apid.pk.p">One-time payments for a fixed access period, with no auto-renewal. Buying another package of the same plan before expiry adds the days to the time you have left. Limits do not change with the length: the per-second, per-minute and daily limits are the same and renew by themselves, unused quota does not carry over.</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead><tr><th data-i18n="apid.th.plan">Plan</th><th>30</th><th>90</th><th>180</th><th>365</th></tr></thead>
+                <tbody>
+                  <tr><td>Basic</td><td class="num-cell">$3</td><td class="num-cell">$9</td><td class="num-cell">$15</td><td class="num-cell">$29</td></tr>
+                  <tr><td>Pro</td><td class="num-cell">$7</td><td class="num-cell">$20</td><td class="num-cell">$40</td><td class="num-cell">$75</td></tr>
+                  <tr><td>Ultra</td><td class="num-cell">$12</td><td class="num-cell">$35</td><td class="num-cell">$69</td><td class="num-cell">$129</td></tr>
                 </tbody>
               </table>
             </div>
@@ -480,84 +491,27 @@
             </ul>
           </section>
 
-          <!-- 10 terms -->
+          <!-- 10 legal -->
           <section class="doc-sec" id="terms">
-            <h2><span>10</span><b data-i18n="apid.s.terms">Terms of use</b></h2>
-            <p class="doc-note" data-i18n-html="apid.tm.draft"><b>Working draft.</b> Written from the rules shown to buyers. It has not been reviewed by a lawyer and is not legal advice. By paying for a plan and receiving a key you agree to the following.</p>
-            <div>
-              <details class="term">
-                <summary data-i18n="apid.tm1.t">1. What you get</summary>
-                <div><p data-i18n="apid.tm1.p">Access to the API within the limits of your plan, for 30 days from payment. The site shows limits and prices before you pay, and they may change. The service is provided “as is”, without a guarantee of uptime, speed, accuracy or completeness of the data. It can be changed, paused or stopped, and the catalogue can be corrected or reduced at any time.</p></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm2.t">2. Your key</summary>
-                <div><ul class="doc-list">
-                  <li data-i18n="apid.tm2.a">The key is personal to the project you described in the form. Do not sell it, share it or publish it where anyone can take it (a website key must be restricted to your domains; keep keys for servers and apps out of public repositories).</li>
-                  <li data-i18n-html="apid.tm2.b">You are responsible for everything done with your key. If it leaked, write to the owner so that it can be replaced or disabled.</li>
-                  <li data-i18n="apid.tm2.c">One project, one set of keys, within the number of keys your plan allows. Using several keys or accounts to get around limits is not allowed.</li>
-                </ul></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm3.t">3. What is allowed</summary>
-                <div><ul class="doc-list">
-                  <li data-i18n="apid.tm3.a">Showing search results, book cards and covers to your users inside your product.</li>
-                  <li data-i18n-html="apid.tm3.b">Caching responses and covers for the time given by the <code>Cache-Control</code> headers, and storing the facts you need to show a book you have found.</li>
-                  <li data-i18n="apid.tm3.c">Commercial use, if you said in the description that the project is commercial.</li>
-                </ul></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm4.t">4. What is not allowed</summary>
-                <div><ul class="doc-list">
-                  <li data-i18n="apid.tm4.a">Building a full or near-full copy of the catalogue, covers or descriptions (bulk scraping, enumerating all ids, mirroring) or publishing such a copy. The offline index files are for use inside your own product on a plan that includes them; they may not be republished.</li>
-                  <li data-i18n="apid.tm4.b">Reselling or sub-licensing access, or offering the API under your own name as a competing service.</li>
-                  <li data-i18n-html="apid.tm4.c">Getting around limits, key restrictions, domain checks or app attestation; sending requests with a forged <code>Origin</code>; load that looks like an attack or is meant to harm the service.</li>
-                  <li data-i18n="apid.tm4.d">Using the service for anything illegal, or in a way that infringes the rights of others.</li>
-                  <li data-i18n="apid.tm4.e">Removing or hiding the source information the responses carry (for example the source page of a cover) where your law or the source’s licence requires you to show it.</li>
-                </ul></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm5.t">5. Limits, warnings and bans</summary>
-                <div>
-                  <p data-i18n-html="apid.tm5.p">Limits are enforced automatically (answer <code>429</code>). The owner may, at their discretion and with or without a warning depending on how serious the case is: warn you by e-mail; lower or cut your limits or restrict the key to fewer routes; revoke a key; block the customer, which revokes all their keys and stops the service issuing keys and accepting payments for them.</p>
-                  <p data-i18n="apid.tm5.q">Typical reasons: repeated limit violations, signs of scraping or of a copy being built, key sharing or resale, forged origins, abuse of the service, false information in the form, a rightsholder’s complaint about your use. A key revoked for a violation is not refunded. To contest a decision, write to the owner (contact on the Vetro Studio site).</p>
-                </div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm6.t">6. Data and rights of third parties</summary>
-                <div><ul class="doc-list">
-                  <li data-i18n="apid.tm6.a">The catalogue is compiled from public sources and the owner’s own work. Titles, author names and similar facts are facts; covers, descriptions, ratings and other creative material belong to their authors and rightsholders, whatever the technical flags say.</li>
-                  <li data-i18n="apid.tm6.b">Descriptions may come from Wikipedia and carry its CC BY-SA licence: if you show them, credit the source and keep the licence of the text.</li>
-                  <li data-i18n-html="apid.tm6.c">Covers with flag <code>f &amp; 2</code> come from sources whose licence does not allow redistribution. They are served at the owner’s responsibility and may be hidden or removed at any time without notice: show them only inside your product and be ready to hide them.</li>
-                  <li data-i18n="apid.tm6.d">The data is not guaranteed to be right: do not use it where an error could cause harm.</li>
-                  <li data-i18n="apid.tm6.e">If you are a rightsholder and want something removed, write to the owner (contact on the Vetro Studio site); the request will be checked and the material removed.</li>
-                </ul></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm7.t">7. Payments and refunds</summary>
-                <div><p data-i18n="apid.tm7.p">Payment is made on the site by card, PayPal and similar methods through the payment provider Paddle, or in USDT through a crypto payment gateway. Prices on the site are in US dollars for 30 days. The payment provider processes the payment; the service does not see your payment details. A refund is possible only at the owner’s decision within 7 days of payment, and only if the key was not used abusively. The key is shown once.</p></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm8.t">8. Personal data</summary>
-                <div><p data-i18n="apid.tm8.p">The service does not log IP addresses or user agents. It stores the description of your project, your e-mail address and the domains you gave, the name, signature and time with which you accepted these terms together with the version of the terms, your orders and per-key request counts, to run the service, to send a receipt and to enforce these terms. For questions about your data, write to the owner.</p></div>
-              </details>
-              <details class="term">
-                <summary data-i18n="apid.tm9.t">9. Changes</summary>
-                <div><p data-i18n="apid.tm9.p">The owner may change these terms. The new terms apply to payments made after the change.</p></div>
-              </details>
-            </div>
-            <p data-i18n="apid.tm.lic">The source code of the API and the apps is MIT-licensed. The data is covered by these terms, not by the MIT licence.</p>
+            <h2><span>10</span><b data-i18n="apid.s.terms">Legal</b></h2>
+            <p data-i18n="apid.legal.p">The legal documents for buying and using the API are on separate pages. They are in English.</p>
+            <ul class="doc-list">
+              <li><a href="terms.html">Terms of Service</a></li>
+              <li><a href="refund.html">Refund Policy</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+            <p data-i18n="apid.tm.lic">The source code of the API and the apps is MIT-licensed. The data is covered by the Terms of Service, not by the MIT licence.</p>
           </section>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="docs-cta theme-red section" aria-labelledby="docs-cta-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="docs-cta theme-field section" aria-labelledby="docs-cta-title">
       <div class="wrap">
         <div class="section-head center">
           <p class="eyebrow" data-i18n="api.a.eyebrow">Build with it</p>
-          <h2 id="docs-cta-title" data-i18n-html="apid.cta.t">ready to<br><em>build?</em></h2>
+          <h2 id="docs-cta-title" data-i18n-html="apid.cta.t">Ready to<br><em>build?</em></h2>
           <p class="section-lede" data-i18n="apid.cta.l">Pick a plan and get your key. Then call the API from a page, a server or an app.</p>
           <div class="hero-actions">
             <a class="btn btn-cream btn-lg" href="api.html#buy"><span data-i18n="apid.cta.key">Get a key</span> <b>→</b></a>
@@ -568,19 +522,20 @@
     </section>
   </main>
 
-  <footer class="site-footer theme-red">
+  <footer class="site-footer theme-field sky">
+    <div class="scape scape-b" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="index.html"><img src="vetro-studio-icon.png?v=3" alt="" width="36" height="36"><span>VETRO<b>API</b></span></a><p data-i18n="footer.api">A read-only API for a catalogue of books, anime, movies and series.</p></div>
       <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
-      <div><h4 data-i18n="footer.project">Project</h4><a href="api.html" data-i18n="apid.foot.page">API page</a><a href="https://github.com/Phnem/Vetro-Studio" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+      <div><h4 data-i18n="footer.project">Project</h4><a href="api.html" data-i18n="apid.foot.page">API page</a><a href="https://github.com/Phnem/Vetro-Studio" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></div>
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=20261124"></script>
-  <script src="assets/js/screens.js?v=20261124"></script>
-  <script src="assets/js/mascot-core.js?v=20261124"></script>
-  <script src="assets/js/mascot.js?v=20261124"></script>
-  <script src="assets/js/site.js?v=20261124"></script>
-  <script src="assets/js/api-docs.js?v=20261124"></script>
+  <script src="assets/js/i18n.js?v=20261224"></script>
+  <script src="assets/js/screens.js?v=20261224"></script>
+  <script src="assets/js/mascot-core.js?v=20261224"></script>
+  <script src="assets/js/mascot.js?v=20261224"></script>
+  <script src="assets/js/site.js?v=20261224"></script>
+  <script src="assets/js/api-docs.js?v=20261224"></script>
 </body>
 </html>

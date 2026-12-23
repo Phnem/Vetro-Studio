@@ -23,6 +23,13 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSheet(false); });
   matchMedia('(min-width: 1025px)').addEventListener('change', (e) => { if (e.matches) setSheet(false); });
 
+  /* ---------- the current page in the navigation ---------- */
+  const here = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  $$('.main-nav a, .mobile-sheet nav a').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    if (!href.includes('#') && href.replace(/\.html$/, '') === here) a.setAttribute('aria-current', 'page');
+  });
+
   /* ---------- header + progress ---------- */
   const header = $('.site-header');
   const progress = $('.scroll-progress');

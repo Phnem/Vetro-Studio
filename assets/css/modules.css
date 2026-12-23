@@ -2,7 +2,7 @@
    with the module's own frosted glass on them. Glass numbers: frostedglass/GUIDE.txt (dp read as px). */
 .sc-sec { --sc-o: #ff6b35; --sc-o2: #ff9a73; --sc-line: rgba(255, 255, 255, .08); --sc-dim: #a1a1aa; --slow: 1; --hair: 1px;
   background: radial-gradient(ellipse 900px 440px at 50% -80px, rgba(255, 107, 53, .14), transparent 70%), radial-gradient(ellipse 620px 420px at 88% 220px, rgba(67, 11, 5, .4), transparent 70%), #000;
-  color: #f4f4f6; padding-block: clamp(32px, 4vw, 52px) clamp(48px, 6vw, 84px); font-family: var(--font-body); }
+  color: #f4f4f6; margin: var(--plate-gap); border-radius: var(--r-plate); padding-block: clamp(36px, 5vw, 72px) clamp(48px, 6vw, 84px); font-family: var(--font-body); }
 .sc-sec.is-slow { --slow: 2.857; }
 .sc-sec [hidden] { display: none !important; }
 .sc-sec button { font-family: inherit; cursor: pointer; }
@@ -11,8 +11,8 @@
 .sc-sec :focus-visible { outline: 2px solid var(--sc-o); outline-offset: 2px; }
 
 .sc-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; margin-bottom: 22px; }
-.sc-intro h2 { margin: 0; font: 700 clamp(19px, 2.2vw, 24px)/1.25 var(--font-body); letter-spacing: -.02em; text-transform: none; }
-.sc-intro p { margin: 4px 0 0; max-width: 62ch; color: var(--sc-dim); font-size: 14px; }
+.sc-intro h2 { margin: 0; font: 400 calc(clamp(30px, 3.6vw, 48px) * var(--ts))/1.08 var(--font-display); letter-spacing: -.035em; }
+.sc-intro p { margin: 12px 0 0; max-width: 62ch; color: var(--sc-dim); font-size: 15px; line-height: 1.5; }
 .sc-global { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sc-slowflag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 107, 53, .15); border: 1px solid rgba(255, 107, 53, .4); color: var(--sc-o2); font: 600 11px var(--font-mono); }
 .sc-slowflag i { width: 6px; height: 6px; border-radius: 50%; background: var(--sc-o); }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e1251b">
+  <meta name="theme-color" content="#aecaeb">
   <title data-i18n="look.title">VetroLook — your photos, instantly</title>
   <meta name="description" content="VetroLook is a fast native image viewer and photo library for Windows. Your folders stay on your PC, with no cloud required." data-i18n-attr="content:look.desc">
   <meta property="og:type" content="website">
@@ -15,11 +15,10 @@
   <link rel="icon" type="image/png" href="vetrolk-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261124">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261224">
 </head>
 <body class="page-look">
-  <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -62,11 +61,12 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="look-hero theme-red">
+    <section class="look-hero theme-field sky">
+      <div class="scape" aria-hidden="true"></div>
       <div class="wrap">
         <div class="look-hero-copy">
           <p class="eyebrow"><i class="pulse"></i><span data-i18n="look.eyebrow">Native Windows photo viewer</span></p>
-          <h1 data-i18n-html="look.h1">your photos.<br><em>instantly.</em></h1>
+          <h1 data-i18n-html="look.h1">Your photos.<br><em>Instantly.</em></h1>
           <p class="hero-lede" data-i18n="look.lede">Fast viewing, a calm photo library and your real folders. No import. No cloud required.</p>
           <div class="hero-actions">
             <a class="btn btn-cream" href="#downloads"><span data-i18n="look.cta">Get VetroLook</span> <b>↓</b></a>
@@ -89,14 +89,13 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>RAW</span><i>●</i><span>HEIC</span><i>●</i><span>AVIF</span><i>●</i><span>WEBP</span><i>●</i><span>EXR</span><i>●</i><span data-i18n="look.tick.native">NATIVE C++</span><i>●</i>
-        <span>RAW</span><i>●</i><span>HEIC</span><i>●</i><span>AVIF</span><i>●</i><span>WEBP</span><i>●</i><span>EXR</span><i>●</i><span data-i18n="look.tick.native">NATIVE C++</span><i>●</i>
+        <span>RAW</span><i>●</i><span>HEIC</span><i>●</i><span>AVIF</span><i>●</i><span>WebP</span><i>●</i><span>EXR</span><i>●</i><span data-i18n="look.tick.native">Native C++</span><i>●</i>
+        <span>RAW</span><i>●</i><span>HEIC</span><i>●</i><span>AVIF</span><i>●</i><span>WebP</span><i>●</i><span>EXR</span><i>●</i><span data-i18n="look.tick.native">Native C++</span><i>●</i>
       </div>
     </div>
 
     <!-- PREVIEW VIDEO -->
     <section class="look-preview theme-cream section" aria-labelledby="preview-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap preview-grid">
         <div class="reveal">
           <p class="eyebrow" data-i18n="look.prev.eyebrow">Preview</p>
@@ -110,8 +109,7 @@
     </section>
 
     <!-- SCREENSHOTS -->
-    <section class="look-shots theme-red section" aria-labelledby="shots-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="look-shots theme-field section" aria-labelledby="shots-title">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="look.sh.eyebrow">Screenshots</p>
@@ -140,7 +138,6 @@
 
     <!-- STATEMENT + QUICK LOOK -->
     <section class="look-statement theme-ink section">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="statement-block reveal">
           <p class="eyebrow" data-i18n="look.st.eyebrow">Built around the image</p>
@@ -162,7 +159,6 @@
 
     <!-- FORMATS -->
     <section class="formats theme-cream section" aria-labelledby="formats-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="look.fm.eyebrow">Supported formats</p>
@@ -177,8 +173,7 @@
     </section>
 
     <!-- NATIVE -->
-    <section class="native theme-red section" aria-labelledby="native-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="native theme-field section" aria-labelledby="native-title">
       <div class="wrap native-grid">
         <div class="reveal">
           <p class="eyebrow" data-i18n="look.nat.eyebrow">Native performance</p>
@@ -196,7 +191,6 @@
 
     <!-- BENCHMARKS -->
     <section class="benchmarks theme-ink section" id="benchmarks" aria-labelledby="benchmarks-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="bench-intro reveal">
           <div>
@@ -300,8 +294,7 @@
     </section>
 
     <!-- PRIVACY -->
-    <section class="privacy theme-red section" id="privacy" aria-labelledby="privacy-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="privacy theme-field section" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap">
         <div class="privacy-card glass-card reveal">
           <img src="vetrolk-icon.png?v=2" alt="" width="120" height="120">
@@ -317,7 +310,6 @@
 
     <!-- FEATURES -->
     <section class="look-features theme-cream section" aria-label="Features" data-i18n-attr="aria-label:look.f.label">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap trio">
         <article class="glass-card reveal"><span class="num">01</span><h3 data-i18n="look.f1.t">View without waiting</h3><p data-i18n="look.f1.d">Open images quickly, zoom and pan smoothly, then move through a folder without losing context.</p></article>
         <article class="glass-card reveal"><span class="num">02</span><h3 data-i18n="look.f2.t">Your folders stay yours</h3><p data-i18n="look.f2.d">Build a searchable library directly from files already on your computer. Nothing needs to be imported or uploaded.</p></article>
@@ -327,7 +319,6 @@
 
     <!-- DOWNLOADS -->
     <section class="downloads theme-ink section" id="downloads" aria-labelledby="downloads-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap dl-grid">
         <div class="reveal">
           <p class="eyebrow" data-i18n="look.dl.eyebrow">Windows 10 and 11</p>
@@ -349,11 +340,12 @@
     </section>
   </main>
 
-  <footer class="site-footer theme-red">
+  <footer class="site-footer theme-field sky">
+    <div class="scape scape-b" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="look.html"><img src="vetrolk-icon.png?v=2" alt="" width="36" height="36"><span>VETRO<b>LOOK</b></span></a><p data-i18n="footer.look">A native image viewer and photo library for Windows.</p></div>
       <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
-      <div><h4 data-i18n="footer.project">Project</h4><a href="https://github.com/Phnem/VetroLook" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Phnem/VetroLook/releases" target="_blank" rel="noopener noreferrer">Releases</a><a href="https://github.com/Phnem/VetroLook/issues" target="_blank" rel="noopener noreferrer">Issues</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+      <div><h4 data-i18n="footer.project">Project</h4><a href="https://github.com/Phnem/VetroLook" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Phnem/VetroLook/releases" target="_blank" rel="noopener noreferrer">Releases</a><a href="https://github.com/Phnem/VetroLook/issues" target="_blank" rel="noopener noreferrer">Issues</a><a href="https://t.me/Vetro_chat" target="_blank" rel="noopener noreferrer">Telegram</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></div>
       <div><h4 data-i18n="footer.legal">Legal</h4><button type="button" class="link-btn" data-open-dialog="privacyDialog" data-i18n="footer.privacy">Privacy Policy</button><a href="https://github.com/Phnem/VetroLook/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">GPL-3.0 License</a></div>
     </div>
   </footer>
@@ -389,10 +381,10 @@
     </div>
   </dialog>
 
-  <script src="assets/js/i18n.js?v=20261124"></script>
-  <script src="assets/js/screens.js?v=20261124"></script>
-  <script src="assets/js/mascot-core.js?v=20261124"></script>
-  <script src="assets/js/mascot.js?v=20261124"></script>
-  <script src="assets/js/site.js?v=20261124"></script>
+  <script src="assets/js/i18n.js?v=20261224"></script>
+  <script src="assets/js/screens.js?v=20261224"></script>
+  <script src="assets/js/mascot-core.js?v=20261224"></script>
+  <script src="assets/js/mascot.js?v=20261224"></script>
+  <script src="assets/js/site.js?v=20261224"></script>
 </body>
 </html>
