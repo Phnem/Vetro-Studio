@@ -79,7 +79,7 @@
   }
 
   // digit drums: every column rolls to its digit, one after another; a leading zero closes its column
-  const DIG = 0.84;                                                  // width of one digit column, in em: Unbounded digits are wide
+  const DIG = 0.6;                                                   // width of one digit column, in em (tabular Literata digits); .rc in site.css has the same number
   function roller(node, n, px) {
     const cols = [];
     for (let i = 0; i < n; i += 1) {

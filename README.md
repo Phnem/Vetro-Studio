@@ -53,8 +53,12 @@ The phones on `index.html` and `vap.html` show real VAP screenshots (taken from 
 
 ### Design
 
-- Poster palette — signal red, cream and ink — with big wide display type, sticker highlights and a ticker.
-- **Frosted (matte) glass** surfaces: backdrop blur + fine grain on the header, cards, buttons and the glass "sun" in the hero.
+- **Paper and plates.** Pages lie on warm paper with a fine 48px grid; heroes, key sections and footers are large rounded colour plates on top of it.
+- **One colour world per product**, declared once as tokens at the top of `site.css`: red for Studio and Collection, sky for VetroLook, lime for VAP, sage for Modules, amber for the API. A page picks its world with a class on `<body>` (`page-look`, `page-vap`, `page-modules`, `page-api`), a card on the home page with `world-*`. Sections use `theme-field` (the world's colour), `theme-cream` (paper) or `theme-ink` (dark).
+- **The ridge** (`.scape`, `ridge-a.webp` / `ridge-b.webp`): one rendered monochrome mountain range, tinted by CSS to the colour of the plate it stands on. `--scape-h` sets its height; keep text above it.
+- **Type:** Literata for headlines (italic for the accent word), Onest for text, Unbounded for the wordmark only, JetBrains Mono for code.
+- **Frosted (matte) glass** is kept for the header; cards are solid surfaces with a 1px border and a soft shadow.
+- **Motion:** springs (`linear()` tokens with a cubic-bezier fallback) for movement, short easing for colour and opacity.
 - **Animated mockups.** The app screens are *generated UI* (HTML/SVG, no screenshots): library, episode details, audiobook player, manga reader, Books shelves, the reacting rating face and Settings. They live inside phone frames with a live countdown, auto-scrolling lists, a ticking player and cross-fading carousels. The Collection page pins a phone and swaps its screen as you scroll.
 - The trailer (`assets/video/vetro-trailer.mp4`) plays inside a phone mockup, muted by default with a sound toggle.
 - Responsive from 320 px to ultra-wide, `prefers-reduced-motion` support, keyboard-accessible menu and dialogs.
@@ -69,6 +73,7 @@ assets/js/i18n.js        English (authored in HTML) + Russian dictionary, langua
 assets/js/screens.js     generated app screens and their live behaviours
 assets/js/site.js        navigation, reveal, parallax, showcase, dialogs, GitHub release lookups
 assets/video/            trailer + poster
+assets/img/ridge-*.webp   the mountain ridge behind the colour plates
 assets/img/og-cover.jpg  social preview
 ```
 
@@ -84,7 +89,7 @@ To add or change a string, put the English text in the HTML with a `data-i18n="k
 
 - Semantic HTML5, CSS custom properties, Grid/Flexbox, container query units, `backdrop-filter`
 - Vanilla JavaScript — no build step, no dependencies
-- [Unbounded](https://fonts.google.com/specimen/Unbounded), [Manrope](https://fonts.google.com/specimen/Manrope), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and Roboto (inside the app mockups)
+- [Literata](https://fonts.google.com/specimen/Literata), [Onest](https://fonts.google.com/specimen/Onest), [Unbounded](https://fonts.google.com/specimen/Unbounded), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and Roboto (inside the app mockups)
 
 ## Run locally
 

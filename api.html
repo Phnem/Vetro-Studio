@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e1251b">
+  <meta name="theme-color" content="#f3b45c">
   <title data-i18n="api.title">Vetro API — a catalogue API for books, anime, movies and series</title>
   <meta name="description" content="Vetro API is a read-only API for a catalogue of about 294,000 books and audiobooks and over 200,000 anime, movies and series: search, cards and covers. Access by key, three plans, CORS open." data-i18n-attr="content:api.desc">
   <meta property="og:type" content="website">
@@ -17,11 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.vetrostudio.bid">
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261205">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261224">
 </head>
 <body class="page-api">
-  <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -61,11 +60,12 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="col-hero modules-hero theme-red">
+    <section class="col-hero modules-hero theme-field sky">
+      <div class="scape" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><i class="pulse"></i><span data-i18n="api.eyebrow">Read-only API · access by key · CORS open</span></p>
-          <h1 data-i18n-html="api.h1">every story.<br><em>one request.</em></h1>
+          <h1 data-i18n-html="api.h1">Every story.<br><em>One request.</em></h1>
           <p class="hero-lede" data-i18n="api.lede">One catalogue of books and audiobooks, anime, movies and series: search, cards and covers. The same API that powers audiobook search in Vetro Collection. Access by key, three plans, CORS open.</p>
           <div class="hero-actions">
             <a class="btn btn-cream" href="#try"><span data-i18n="api.cta.try">Try the search</span> <b>↓</b></a>
@@ -90,14 +90,13 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span data-i18n="api.tick.search">SEARCH</span><i>●</i><span data-i18n="api.tick.cards">CARDS</span><i>●</i><span data-i18n="api.tick.covers">COVERS</span><i>●</i><span>CLOUDFLARE</span><i>●</i><span data-i18n="api.tick.keys">API KEYS</span><i>●</i><span data-i18n="api.tick.ro">READ-ONLY</span><i>●</i>
-        <span data-i18n="api.tick.search">SEARCH</span><i>●</i><span data-i18n="api.tick.cards">CARDS</span><i>●</i><span data-i18n="api.tick.covers">COVERS</span><i>●</i><span>CLOUDFLARE</span><i>●</i><span data-i18n="api.tick.keys">API KEYS</span><i>●</i><span data-i18n="api.tick.ro">READ-ONLY</span><i>●</i>
+        <span data-i18n="api.tick.search">Search</span><i>●</i><span data-i18n="api.tick.cards">Cards</span><i>●</i><span data-i18n="api.tick.covers">Covers</span><i>●</i><span>Cloudflare</span><i>●</i><span data-i18n="api.tick.keys">API keys</span><i>●</i><span data-i18n="api.tick.ro">Read-only</span><i>●</i>
+        <span data-i18n="api.tick.search">Search</span><i>●</i><span data-i18n="api.tick.cards">Cards</span><i>●</i><span data-i18n="api.tick.covers">Covers</span><i>●</i><span>Cloudflare</span><i>●</i><span data-i18n="api.tick.keys">API keys</span><i>●</i><span data-i18n="api.tick.ro">Read-only</span><i>●</i>
       </div>
     </div>
 
     <!-- TRY IT -->
     <section class="api-try theme-cream section" id="try" aria-labelledby="api-try-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="api.try.eyebrow">Live demo</p>
@@ -136,7 +135,6 @@
 
     <!-- NUMBERS -->
     <section class="api-numbers theme-ink section" id="numbers" aria-labelledby="api-num-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="api.n.eyebrow">By the numbers</p>
@@ -251,12 +249,11 @@
     </section>
 
     <!-- ACCESS -->
-    <section class="api-access theme-red section" id="access" aria-labelledby="api-access-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="api-access theme-field section" id="access" aria-labelledby="api-access-title">
       <div class="wrap">
         <div class="section-head center reveal">
           <p class="eyebrow" data-i18n="api.a.eyebrow">Build with it</p>
-          <h2 id="api-access-title" data-i18n-html="api.a.title">get the<br><em>API.</em></h2>
+          <h2 id="api-access-title" data-i18n-html="api.a.title">Get the<br><em>API.</em></h2>
           <p class="section-lede" data-i18n="api.a.lede">Pick a plan, describe your project, sign the terms and pay. The key is shown once; send it in an Authorization header.</p>
           <div class="hero-actions">
             <a class="btn btn-glass btn-lg" href="api-docs.html"><span data-i18n="api.cta.docs">Documentation</span> <b>→</b></a>
@@ -412,7 +409,8 @@
     </div>
   </dialog>
 
-  <footer class="site-footer theme-red">
+  <footer class="site-footer theme-field sky">
+    <div class="scape scape-b" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="index.html"><img src="vetro-studio-icon.png?v=3" alt="" width="36" height="36"><span>VETRO<b>API</b></span></a><p data-i18n="footer.api">A read-only API for a catalogue of books, anime, movies and series.</p></div>
       <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
@@ -420,13 +418,13 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=20261205"></script>
-  <script src="assets/js/screens.js?v=20261205"></script>
-  <script src="assets/js/mascot-core.js?v=20261205"></script>
-  <script src="assets/js/mascot.js?v=20261205"></script>
-  <script src="assets/js/site.js?v=20261205"></script>
-  <script src="assets/js/api.js?v=20261205"></script>
-  <script src="assets/js/billing.js?v=20261205"></script>
-  <script src="assets/js/buy.js?v=20261205"></script>
+  <script src="assets/js/i18n.js?v=20261224"></script>
+  <script src="assets/js/screens.js?v=20261224"></script>
+  <script src="assets/js/mascot-core.js?v=20261224"></script>
+  <script src="assets/js/mascot.js?v=20261224"></script>
+  <script src="assets/js/site.js?v=20261224"></script>
+  <script src="assets/js/api.js?v=20261224"></script>
+  <script src="assets/js/billing.js?v=20261224"></script>
+  <script src="assets/js/buy.js?v=20261224"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e1251b">
+  <meta name="theme-color" content="#c8d64e">
   <title data-i18n="vap.title">VAP — the Vetro video player for Android</title>
   <meta name="description" content="VAP (Vetro Android Player) is a free video player for Android with no ads: a local library, network sources, subtitle tools and on-device AI." data-i18n-attr="content:vap.desc">
   <meta property="og:type" content="website">
@@ -15,11 +15,10 @@
   <link rel="icon" type="image/svg+xml" href="vap-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Roboto:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261205">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261224">
 </head>
 <body class="page-vap">
-  <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -62,11 +61,12 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="col-hero vap-hero theme-red">
+    <section class="col-hero vap-hero theme-field sky">
+      <div class="scape" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><i class="pulse"></i><span data-i18n="vap.eyebrow">Video player · Android</span></p>
-          <h1 data-i18n-html="vap.h1">every video.<br><em>your player.</em></h1>
+          <h1 data-i18n-html="vap.h1">Every video.<br><em>Your player.</em></h1>
           <p class="hero-lede" data-i18n="vap.lede">VAP — Vetro Android Player. A video library, a Media3 player, subtitle tools and on-device AI, in the familiar Vetro glass look.</p>
           <div class="hero-actions">
             <a class="btn btn-cream" href="#download"><span data-i18n="vap.cta.download">Download VAP</span> <b>↓</b></a>
@@ -93,14 +93,13 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span data-i18n="vap.tick.local">LOCAL</span><i>●</i><span data-i18n="vap.tick.network">NETWORK</span><i>●</i><span data-i18n="vap.tick.subs">SUBTITLES</span><i>●</i><span>WHISPER</span><i>●</i><span>DLNA</span><i>●</i><span data-i18n="vap.tick.free">FREE</span><i>●</i><span data-i18n="ticker.4">NO ADS</span><i>●</i><span data-i18n="ticker.5">OPEN SOURCE</span><i>●</i>
-        <span data-i18n="vap.tick.local">LOCAL</span><i>●</i><span data-i18n="vap.tick.network">NETWORK</span><i>●</i><span data-i18n="vap.tick.subs">SUBTITLES</span><i>●</i><span>WHISPER</span><i>●</i><span>DLNA</span><i>●</i><span data-i18n="vap.tick.free">FREE</span><i>●</i><span data-i18n="ticker.4">NO ADS</span><i>●</i><span data-i18n="ticker.5">OPEN SOURCE</span><i>●</i>
+        <span data-i18n="vap.tick.local">Local</span><i>●</i><span data-i18n="vap.tick.network">Network</span><i>●</i><span data-i18n="vap.tick.subs">Subtitles</span><i>●</i><span>Whisper</span><i>●</i><span>DLNA</span><i>●</i><span data-i18n="vap.tick.free">Free</span><i>●</i><span data-i18n="ticker.4">No ads</span><i>●</i><span data-i18n="ticker.5">Open source</span><i>●</i>
+        <span data-i18n="vap.tick.local">Local</span><i>●</i><span data-i18n="vap.tick.network">Network</span><i>●</i><span data-i18n="vap.tick.subs">Subtitles</span><i>●</i><span>Whisper</span><i>●</i><span>DLNA</span><i>●</i><span data-i18n="vap.tick.free">Free</span><i>●</i><span data-i18n="ticker.4">No ads</span><i>●</i><span data-i18n="ticker.5">Open source</span><i>●</i>
       </div>
     </div>
 
     <!-- SCREENSHOTS -->
     <section class="vap-shots theme-cream section" id="screens" aria-labelledby="vap-shots-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="vap.sh.eyebrow">Screenshots</p>
@@ -129,7 +128,6 @@
 
     <!-- FEATURES -->
     <section class="features theme-ink section" id="features" aria-labelledby="vap-features-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="vap.f.eyebrow">Everything a player needs</p>
@@ -147,8 +145,7 @@
     </section>
 
     <!-- ON-DEVICE AI -->
-    <section class="vap-ai theme-red section" id="ai" aria-labelledby="ai-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
+    <section class="vap-ai theme-field section" id="ai" aria-labelledby="ai-title">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="vap.ai.eyebrow">On-device AI</p>
@@ -169,7 +166,6 @@
 
     <!-- BUILDS + LIMITS -->
     <section class="vap-know theme-cream section" aria-labelledby="know-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="head-mascot">
           <div class="section-head reveal">
@@ -188,11 +184,10 @@
 
     <!-- DOWNLOAD -->
     <section class="download theme-ink section" id="download" aria-labelledby="vap-download-title">
-      <div class="section-blobs" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <div class="section-head center reveal">
           <p class="eyebrow" id="vapEyebrow" data-i18n="vap.dl.eyebrow">Android · latest release</p>
-          <h2 id="vap-download-title" data-i18n-html="vap.dl.title">press<br><em>play.</em></h2>
+          <h2 id="vap-download-title" data-i18n-html="vap.dl.title">Press<br><em>play.</em></h2>
           <p class="section-lede" data-i18n="vap.dl.lede">VAP is free, has no ads and is MIT licensed. Download a signed APK, allow installation from your browser or file manager and open it. Requires Android 8.0 or newer.</p>
         </div>
         <div class="download-cards">
@@ -212,7 +207,8 @@
     </section>
   </main>
 
-  <footer class="site-footer theme-red">
+  <footer class="site-footer theme-field sky">
+    <div class="scape scape-b" aria-hidden="true"></div>
     <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="index.html"><img src="vap-icon.svg" alt="" width="36" height="36"><span>VETRO<b>VAP</b></span></a><p data-i18n="footer.vap">Vetro Android Player — your videos, subtitles and sources in one app.</p></div>
       <div><h4>Vetro</h4><a href="index.html">Studio</a><a href="collection.html" data-i18n="nav.collection">Collection</a><a href="look.html">VetroLook</a><a href="vap.html">VAP</a><a href="modules.html">Modules</a><a href="api.html">API</a></div>
@@ -239,10 +235,10 @@
     </div>
   </dialog>
 
-  <script src="assets/js/i18n.js?v=20261205"></script>
-  <script src="assets/js/screens.js?v=20261205"></script>
-  <script src="assets/js/mascot-core.js?v=20261205"></script>
-  <script src="assets/js/mascot.js?v=20261205"></script>
-  <script src="assets/js/site.js?v=20261205"></script>
+  <script src="assets/js/i18n.js?v=20261224"></script>
+  <script src="assets/js/screens.js?v=20261224"></script>
+  <script src="assets/js/mascot-core.js?v=20261224"></script>
+  <script src="assets/js/mascot.js?v=20261224"></script>
+  <script src="assets/js/site.js?v=20261224"></script>
 </body>
 </html>
